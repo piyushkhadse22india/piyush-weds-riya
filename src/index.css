@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+:root {
+  --background: oklch(98.5% 0.008 80);
+  --foreground: oklch(28% 0.05 30);
+  --gold: oklch(72% 0.13 78);
+  --gold-soft: oklch(85% 0.08 82);
+  --rose: oklch(62% 0.14 20);
+  --cream: oklch(97% 0.02 82);
+  --maroon: oklch(38% 0.13 22);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-rose: var(--rose);
+  --color-cream: var(--cream);
+  --color-maroon: var(--maroon);
+
+  --font-display: "Playfair Display", serif;
+  --font-heading: "Cinzel", serif;
+  --font-serif: "Cormorant Garamond", serif;
+  --font-sans: "Inter", sans-serif;
+
+  --animate-fade-up: fade-up 1.2s ease-out both;
+  --animate-fade-in-slow: fade-in 1.5s ease-out both;
+  --animate-scale-fade: scale-fade 1.2s ease-out both;
+  --animate-float-slow: float-slow 5s ease-in-out infinite;
+  --animate-glow-pulse: glow-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes glow-pulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 20px 4px #d4af3780, 0 0 60px 10px #d4af3740; }
+  50% { transform: scale(1.05); box-shadow: 0 0 40px 10px #d4af37cc, 0 0 90px 20px #d4af3766; }
+}
+@keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+@keyframes float-slow { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+@keyframes fade-up { 0% { opacity: 0; transform: translateY(30px); } 100% { opacity: 1; transform: translateY(0); } }
+@keyframes fade-in { 0% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes scale-fade { 0% { opacity: 0; transform: scale(0.92); } 100% { opacity: 1; transform: scale(1); } }
+
+@utility text-shimmer-gold {
+  color: transparent;
+  background: linear-gradient(90deg, #b8892b 0%, #f4d47a 25%, #b8892b 50%, #f4d47a 75%, #b8892b 100%) 0 0 / 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: shimmer 4s linear infinite;
+}
+
+html, body { background: var(--background); color: var(--foreground); font-family: var(--font-serif); }
+body { margin: 0; -webkit-font-smoothing: antialiased; }
