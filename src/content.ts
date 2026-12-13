@@ -38,13 +38,12 @@ export const text = {
 };
 
 export const dates = {
-  // TODO: set the real dates
-  days: "DD – DD",
-  monthYear: "Month 2027",
-  weekdays: "Day & Day",
-  subtitle: "A Weekend to Remember",
-  // TODO: countdown start, with time zone, e.g. "2027-02-12T10:00:00+05:30". Empty = no countdown.
-  countdownTarget: "",
+  days: "29",
+  monthYear: "September 2029",
+  weekdays: "Saturday",
+  subtitle: "A Day to Remember",
+  // Countdown target (IST). TODO: confirm the start time (10:00 AM assumed).
+  countdownTarget: "2029-09-29T10:00:00+05:30",
 };
 
 export const venue = {
